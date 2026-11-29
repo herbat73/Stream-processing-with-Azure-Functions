@@ -38,8 +38,8 @@ Add the repo's first automated tests: xUnit for the Function's event parser and 
 
 ### Phase 1: .NET parser tests
 
-- [ ] 1.1 Expose the parser to tests
-- [ ] 1.2 Add the fixture and the xUnit project
+- [x] 1.1 Expose the parser to tests — 1eb92e8
+- [x] 1.2 Add the fixture and the xUnit project — 87a5b63
 
 ### Phase 2: Python tests and wire-format contract
 
