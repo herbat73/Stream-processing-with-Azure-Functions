@@ -48,4 +48,4 @@ Add the repo's first automated tests: xUnit for the Function's event parser and 
 
 ### Phase 3: Gate and docs
 
-- [ ] 3.1 Script, gate entries and docs
+- [x] 3.1 Script, gate entries and docs — c79e81d
