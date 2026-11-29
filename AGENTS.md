@@ -2,10 +2,10 @@
 
 ## Project overview
 
-Sample of real-time stream processing on Azure: a Python **event generator** simulates vehicle GPS telemetry and sends it to an **Azure Event Hub** (`vehicle-events`). A **.NET 8 isolated Azure Function** (Flex Consumption plan) consumes the events in batches and runs in-memory analytics: vehicle state, geofencing, speed and congestion checks, ETA predictions and route metrics. Telemetry goes to Azure Monitor through OpenTelemetry. The infrastructure is Bicep built on Azure Verified Modules and deployed with the Azure Developer CLI (`azd up`). Authentication is managed identity / `DefaultAzureCredential` throughout, with no connection strings.
+Sample of real-time stream processing on Azure: a Python **event generator** simulates vehicle GPS telemetry and sends it to an **Azure Event Hub** (`vehicle-events`). A **.NET 10 isolated Azure Function** (Flex Consumption plan) consumes the events in batches and runs in-memory analytics: vehicle state, geofencing, speed and congestion checks, ETA predictions and route metrics. Telemetry goes to Azure Monitor through OpenTelemetry. The infrastructure is Bicep built on Azure Verified Modules and deployed with the Azure Developer CLI (`azd up`). Authentication is managed identity / `DefaultAzureCredential` throughout, with no connection strings.
 
 ```
-event-generator (Python) ──CloudEvent data JSON──▶ Event Hub "vehicle-events" ──batch──▶ function-app (.NET 8)
+event-generator (Python) ──CloudEvent data JSON──▶ Event Hub "vehicle-events" ──batch──▶ function-app (.NET 10)
 ```
 
 ## Task routing
