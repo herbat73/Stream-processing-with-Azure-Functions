@@ -32,6 +32,8 @@ Retarget the Function App from `net8.0` to `net10.0` and deploy it on Flex Consu
 
 ## Progress
 
+PR: #4
+
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
 
 ### Phase 1: Upgrade the Function App to .NET 10
