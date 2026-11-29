@@ -31,6 +31,10 @@ Run in this order from the repo root, as configured in `.ai/agentic.config.json`
 1. `dotnet build function-app/function-app.csproj -nologo`
 2. `python3 -m compileall -q event-generator/vehicle_generator`
 
+## Agent skills on Windows
+
+`.claude/skills` is a symlink to `.agents/skills`. On Windows, clone with symlinks enabled (Developer Mode on, then `git config --global core.symlinks true` before cloning). Otherwise Git writes a plain text file and Claude Code finds no skills; as a fallback, copy `.agents/skills` to `.claude/skills` locally.
+
 ## Never
 
 - Commit `local.settings.json`, `event-generator/.env`, `.azure/` or any key or connection string.

@@ -36,7 +36,7 @@ The surfaces below are contracts: something outside the changed file depends on 
 
 ## 5. Generator CLI and configuration
 
-**Surface:** `vehicle-generator` entry point, commands `feed`, `agencies` and `routes`, options `--agency`, `--route`, `--vehicles`, `--poll-interval`, `--event-hub-namespace`, `--event-hub-name`, `--high-performance`, `--verbose/-v`, and env vars `EVENT_HUB_NAMESPACE`, `EVENT_HUB_NAME` and `POLL_INTERVAL`.
+**Surface:** `vehicle-generator` entry point, commands `feed`, `agencies` and `routes`, options `--agency`, `--route`, `--vehicles`, `--poll-interval`, `--event-hub-namespace`, `--event-hub-name`, `--high-performance`, `--verbose/-v`, and env vars `EVENT_HUB_NAMESPACE` and `EVENT_HUB_NAME` (read from the environment or `.env`). `POLL_INTERVAL` in `.env.template` is not read by the code and is not a contract; the poll interval comes from `--poll-interval`.
 
 **Breaking:** removing or renaming a command, option or env var, or changing a default in a way that changes behavior a lot (e.g. vehicle count or poll interval affecting throughput and cost).
 
