@@ -32,6 +32,6 @@ Run the validation gate (read from `.ai/agentic.config.json`) plus a CI-only Bic
 
 ### Phase 1: CI workflow
 
-- [ ] 1.1 Gate script and workflow
-- [ ] 1.2 Docs
+- [x] 1.1 Gate script and workflow — 78770ff
+- [x] 1.2 Docs — 540feb1
 - [ ] 1.3 Proven on this PR
