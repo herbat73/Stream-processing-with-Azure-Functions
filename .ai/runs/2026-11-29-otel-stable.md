@@ -26,6 +26,8 @@ Replace `Microsoft.Azure.Functions.Worker.OpenTelemetry` `1.1.0-preview6` with s
 
 ## Progress
 
+PR: #13
+
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
 
 ### Phase 1: Stable OpenTelemetry worker package
