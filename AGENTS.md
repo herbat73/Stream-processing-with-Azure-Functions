@@ -22,7 +22,7 @@ event-generator (Python) ──CloudEvent data JSON──▶ Event Hub "vehicle-
 | Deployment / azd hooks | `azure.yaml`, `infra/scripts/postprovision.sh`, `infra/scripts/postprovision.ps1` | The `.sh` and `.ps1` hooks are twins: change both. They read `eventHubNamespaceFqdn` and `eventHubName` from `azd env get-values` and write `event-generator/.env`. |
 | Docs | `README.md`, `event-generator/README.md` | The README front-matter block is Azure Samples metadata, so keep its keys. |
 | Tests | `function-app.Tests/`, `event-generator/tests/`, `contracts/vehicle-event.sample.json` | xUnit (`net10.0`) for the Function, at the repo root and never inside `function-app/` (its compile glob would pull the tests in). The parser is `internal`, exposed via `InternalsVisibleTo`. pytest + pytest-asyncio for the generator, run through `.ai/scripts/test-generator.sh` (bootstraps `event-generator/.venv`). The wire format is checked by both suites against the one JSON fixture: change the fixture together with any field change. Analytics tests are deferred until `VehicleAnalyticsService` has observable effects. |
-| CI | — | TODO: no CI workflows exist. The validation gate below is the only check. |
+| CI | `.github/workflows/validate.yml`, `.ai/scripts/run-validation.sh` | The `validate` workflow runs on every PR and push to `main`. It reads the gate from `validation.commands` through `run-validation.sh` (fail-closed; run the same script locally), then a CI-only `az bicep build` of `infra/main.bicep` with no deployment. Change the gate in `.ai/agentic.config.json`, never in the workflow. Actions are pinned to major tags. |
 
 ## Validation commands
 
