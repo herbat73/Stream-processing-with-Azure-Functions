@@ -32,4 +32,4 @@ Replace `Microsoft.Azure.Functions.Worker.OpenTelemetry` `1.1.0-preview6` with s
 
 - [x] 1.1 Bump and verify the build — 3b140fe
 - [x] 1.2 Full gate and CI — 3b140fe (CI run 46277835623: success)
-- [ ] 1.3 Pre-merge deploy check set up
+- [x] 1.3 Pre-merge deploy check set up — needs-qa + PR body checklist (check itself pending, human)
