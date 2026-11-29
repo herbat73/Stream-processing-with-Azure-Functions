@@ -1,0 +1,38 @@
+name: validate
+
+# Runs the repository's validation gate (.ai/agentic.config.json `validation.commands`)
+# plus a CI-only Bicep compile. The gate list lives in the config; change it there.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  # Cancel superseded runs on PRs only; every push to main keeps its own result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-python@v7
+        with:
+          # The requires-python floor in event-generator/pyproject.toml.
+          python-version: "3.10"
+
+      - name: Validation gate
+        run: bash .ai/scripts/run-validation.sh
+
+      - name: Bicep compile (no deployment)
+        run: az bicep build --file infra/main.bicep --stdout > /dev/null
