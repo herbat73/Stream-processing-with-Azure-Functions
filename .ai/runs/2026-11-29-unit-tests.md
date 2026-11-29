@@ -34,6 +34,8 @@ Add the repo's first automated tests: xUnit for the Function's event parser and 
 
 ## Progress
 
+PR: #9
+
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
 
 ### Phase 1: .NET parser tests
@@ -49,3 +51,7 @@ Add the repo's first automated tests: xUnit for the Function's event parser and 
 ### Phase 3: Gate and docs
 
 - [x] 3.1 Script, gate entries and docs — c79e81d
+
+### Review fixes
+
+- [x] R.1 Gate script reinstalls deps only when the venv is new or pyproject.toml changes — 4ec19da
