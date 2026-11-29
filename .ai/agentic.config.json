@@ -6,7 +6,9 @@
   "validation": {
     "commands": [
       "dotnet build function-app/function-app.csproj -nologo",
-      "python3 -m compileall -q event-generator/vehicle_generator"
+      "python3 -m compileall -q event-generator/vehicle_generator",
+      "dotnet test function-app.Tests -nologo",
+      "sh .ai/scripts/test-generator.sh"
     ]
   },
   "labels": {

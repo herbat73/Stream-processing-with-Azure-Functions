@@ -1,0 +1,11 @@
+{
+  "agency": "nyc-transit",
+  "routeTag": "M1",
+  "vehicleId": "nyc-transit-M1-0001",
+  "lat": 40.7128,
+  "lon": -74.006,
+  "heading": 45.5,
+  "speedKmHr": 32.25,
+  "timestamp": "2026-11-29T12:00:00+00:00",
+  "predictable": false
+}
