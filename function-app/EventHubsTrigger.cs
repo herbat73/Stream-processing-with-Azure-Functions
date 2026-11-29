@@ -57,7 +57,7 @@ public class EventHubsTrigger
         }
     }
     
-    private VehiclePosition? ParseVehicleEvent(string message)
+    internal VehiclePosition? ParseVehicleEvent(string message)
     {
         try
         {
