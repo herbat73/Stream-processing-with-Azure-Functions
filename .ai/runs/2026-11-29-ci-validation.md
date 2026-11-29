@@ -28,6 +28,8 @@ Run the validation gate (read from `.ai/agentic.config.json`) plus a CI-only Bic
 
 ## Progress
 
+PR: #11
+
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
 
 ### Phase 1: CI workflow
