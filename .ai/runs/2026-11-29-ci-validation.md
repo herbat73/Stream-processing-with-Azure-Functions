@@ -34,4 +34,4 @@ Run the validation gate (read from `.ai/agentic.config.json`) plus a CI-only Bic
 
 - [x] 1.1 Gate script and workflow — 78770ff
 - [x] 1.2 Docs — 540feb1
-- [ ] 1.3 Proven on this PR
+- [x] 1.3 Proven on this PR — run 46276368230 (green, 4/4 commands)
