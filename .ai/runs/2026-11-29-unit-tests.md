@@ -43,8 +43,8 @@ Add the repo's first automated tests: xUnit for the Function's event parser and 
 
 ### Phase 2: Python tests and wire-format contract
 
-- [ ] 2.1 Model tests
-- [ ] 2.2 Wire-format tests
+- [x] 2.1 Model tests — 9f70df6
+- [x] 2.2 Wire-format tests — 6afbe0c
 
 ### Phase 3: Gate and docs
 
