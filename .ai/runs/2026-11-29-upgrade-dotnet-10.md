@@ -36,7 +36,7 @@ Retarget the Function App from `net8.0` to `net10.0` and deploy it on Flex Consu
 
 ### Phase 1: Upgrade the Function App to .NET 10
 
-- [ ] 1.1 Retarget and resolve packages
-- [ ] 1.2 Deploy runtime
-- [ ] 1.3 Docs
-- [ ] 1.4 Full gate
+- [x] 1.1 Retarget and resolve packages — b4d8ef8
+- [x] 1.2 Deploy runtime — edd39e5
+- [x] 1.3 Docs — 4616f97
+- [x] 1.4 Full gate — 4616f97
