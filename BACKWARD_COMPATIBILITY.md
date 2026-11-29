@@ -8,7 +8,7 @@ The surfaces below are contracts: something outside the changed file depends on 
 
 **Breaking:** renaming or removing a field, changing a type or unit (e.g. km/h → m/s), changing the timestamp format, or making an optional field required.
 
-**Required path:** the consumer side goes first. Make the Function tolerant of both the old and new shape, deploy it, then change the generator. Old events may still be in the hub (retention). Additive optional fields are non-breaking. Update all three places in the same PR.
+**Required path:** the consumer side goes first. Make the Function tolerant of both the old and new shape, deploy it, then change the generator. Old events may still be in the hub (retention). Additive optional fields are non-breaking. Update all three places in the same PR, together with `contracts/vehicle-event.sample.json`. That fixture is the contract's executable form: the Function's tests parse it, and the generator's tests require both producers to emit exactly its fields.
 
 ## 2. Event Hub and binding names
 

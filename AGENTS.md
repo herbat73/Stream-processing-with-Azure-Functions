@@ -17,11 +17,11 @@ event-generator (Python) ──CloudEvent data JSON──▶ Event Hub "vehicle-
 | Function host, DI, observability | `function-app/Program.cs`, `function-app/function-app.csproj`, `function-app/host.json` | OpenTelemetry with the Azure Monitor exporter, authenticated with `DefaultAzureCredential`. `telemetryMode: OpenTelemetry` in `host.json` must stay. `Nullable` is enabled; keep the build warning-free. |
 | Event generator (simulation, sending) | `event-generator/vehicle_generator/generator.py`, `models.py` | Async (`azure-eventhub` aio + `asyncio`), `DefaultAzureCredential` only. The wire format is built in two places, `VehiclePosition.to_dict()` and the inline dict in `_create_event_data_optimized`: change both. Batches are sized with `create_batch` / `ValueError` handling. Don't add connection-string auth. |
 | Generator CLI | `event-generator/vehicle_generator/cli.py`, `event-generator/README.md`, `event-generator/.env.template` | Click group with `feed`, `agencies` and `routes` commands. `EVENT_HUB_NAMESPACE` and `EVENT_HUB_NAME` come from env/`.env`. Keep the README and `.env.template` in sync with options. |
-| Python packaging / deps | `event-generator/pyproject.toml` | Python ≥ 3.10, SPDX `license`, `cloudevents` pinned `<2`. Black line length is 100 and mypy is strict (dev extras). There's no `tests/` directory yet, although pytest is configured. |
+| Python packaging / deps | `event-generator/pyproject.toml` | Python ≥ 3.10, SPDX `license`, `cloudevents` pinned `<2`. Black line length is 100 and mypy is strict (dev extras). Tests live in `tests/` (see the Tests row). |
 | Infrastructure (Bicep) | `infra/main.bicep`, `infra/main.parameters.json`, `infra/abbreviations.json` | Use Azure Verified Modules (`br/public:avm/...`) with pinned versions. RBAC uses role-definition IDs for managed identities (no keys). App settings such as `EventHubConnection__*` and `AzureWebJobsStorage__accountName` must match the Function's binding names. Outputs are consumed by the postprovision scripts. |
 | Deployment / azd hooks | `azure.yaml`, `infra/scripts/postprovision.sh`, `infra/scripts/postprovision.ps1` | The `.sh` and `.ps1` hooks are twins: change both. They read `eventHubNamespaceFqdn` and `eventHubName` from `azd env get-values` and write `event-generator/.env`. |
 | Docs | `README.md`, `event-generator/README.md` | The README front-matter block is Azure Samples metadata, so keep its keys. |
-| Tests | — | TODO: no automated tests exist for either component. When adding them, use pytest + pytest-asyncio for the generator (`event-generator/tests/`), and a separate xUnit project for the Function App. |
+| Tests | `function-app.Tests/`, `event-generator/tests/`, `contracts/vehicle-event.sample.json` | xUnit (`net10.0`) for the Function, at the repo root and never inside `function-app/` (its compile glob would pull the tests in). The parser is `internal`, exposed via `InternalsVisibleTo`. pytest + pytest-asyncio for the generator, run through `.ai/scripts/test-generator.sh` (bootstraps `event-generator/.venv`). The wire format is checked by both suites against the one JSON fixture: change the fixture together with any field change. Analytics tests are deferred until `VehicleAnalyticsService` has observable effects. |
 | CI | — | TODO: no CI workflows exist. The validation gate below is the only check. |
 
 ## Validation commands
@@ -30,6 +30,8 @@ Run in this order from the repo root, as configured in `.ai/agentic.config.json`
 
 1. `dotnet build function-app/function-app.csproj -nologo`
 2. `python3 -m compileall -q event-generator/vehicle_generator`
+3. `dotnet test function-app.Tests -nologo`
+4. `sh .ai/scripts/test-generator.sh` (first run creates `event-generator/.venv` and needs network access for `pip install`)
 
 ## Agent skills on Windows
 
