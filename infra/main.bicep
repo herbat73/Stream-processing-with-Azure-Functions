@@ -228,7 +228,7 @@ module functionApp 'br/public:avm/res/web/site:0.19.3' = {
       }
       runtime: {
         name: 'dotnet-isolated'
-        version: '8.0'
+        version: '10.0'
       }
     }
     siteConfig: {

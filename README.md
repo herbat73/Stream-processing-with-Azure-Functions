@@ -23,7 +23,7 @@ languages:
 This sample showcases real-time event processing of vehicle telemetry using Azure Event Hubs and Azure Functions with Flex Consumption plan. The solution includes:
 
 - **Event Generator**: A high-performance Python application that simulates vehicle location events with extreme throughput capabilities
-- **Function App**: A .NET 8 isolated Azure Function with OpenTelemetry observability that processes events from Event Hubs
+- **Function App**: A .NET 10 isolated Azure Function with OpenTelemetry observability that processes events from Event Hubs
 - **Infrastructure**: Bicep templates using Azure Verified Modules for deployment
 
 ## Architecture
@@ -31,7 +31,7 @@ This sample showcases real-time event processing of vehicle telemetry using Azur
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌──────────────────────┐
 │  Event Generator│───▶│  Azure Event Hub │───▶│  Azure Function App  │
-│    (Python)     │    │                  │    │    (.NET 8)          │
+│    (Python)     │    │                  │    │    (.NET 10)         │
 └─────────────────┘    └──────────────────┘    └──────────────────────┘
 ```
 
@@ -57,7 +57,7 @@ This sample showcases real-time event processing of vehicle telemetry using Azur
 
 - Azure CLI
 - Azure Developer CLI (azd)
-- .NET 8 SDK
+- .NET 10 SDK
 - Python 3.9+
 - Visual Studio Code (recommended)
 
@@ -193,7 +193,7 @@ python -m vehicle_generator.cli feed \
 
 ## Function App
 
-The .NET 8 isolated Azure Function processes events from Event Hubs with **OpenTelemetry observability**:
+The .NET 10 isolated Azure Function processes events from Event Hubs with **OpenTelemetry observability**:
 
 ### Features
 - **Event Hubs trigger**: Automatically processes events as they arrive
@@ -264,7 +264,7 @@ The infrastructure uses Azure Verified Modules (AVM) for best practices:
 ### Components
 - **Event Hub Namespace**: Standard tier with auto-inflate enabled
 - **Event Hub**: Configured for vehicle events with 2 partitions
-- **Function App**: Flex Consumption plan with .NET 8 isolated runtime
+- **Function App**: Flex Consumption plan with .NET 10 isolated runtime
 - **Storage Account**: Required for Function App operation
 - **Application Insights**: Monitoring and telemetry
 - **Log Analytics**: Centralized logging

@@ -12,7 +12,7 @@ These rules apply to every PR, whether a human or `om-code-review` / `om-auto-re
 
 ## Repo-specific checks
 
-### Function App (.NET 8 isolated, `function-app/`)
+### Function App (.NET 10 isolated, `function-app/`)
 
 - The trigger keeps processing the rest of the batch when one message fails. A thrown exception from `Run` retries or skips the whole batch, so it's a **blocker** unless it's intended and explained.
 - A change to the event-to-`VehiclePosition` mapping in `EventHubsTrigger.ParseVehicleEvent` must match both producers: `VehiclePosition.to_dict()` in `models.py` and the inline dict in `generator.py` `_create_event_data_optimized`. Check all sides in the same PR.
